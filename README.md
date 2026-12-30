@@ -17,8 +17,13 @@ A Dalamud plugin for Final Fantasy XIV. By default there is a 1/1000 chance ever
 
 ## Commands
 
-- `/foxy` opens the settings (odds, volume, length, combat toggle)
+- `/foxy` opens the settings (odds, volume, length, background)
 - `/foxy test` sets it off right now
+
+## Turning it off
+
+There is no off switch in the settings, in combat or anywhere else. The odds can't go below 1/1000 and it can't be muted.
+If you have had enough, disable or uninstall the plugin in `/xlplugins`.
 
 ## Your own images and sound
 

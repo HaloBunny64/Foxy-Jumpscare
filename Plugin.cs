@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
-using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Command;
 using Dalamud.Interface.Textures.TextureWraps;
 using Dalamud.Interface.Utility;
@@ -22,7 +21,6 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] private static ICommandManager Commands { get; set; } = null!;
     [PluginService] private static IFramework Framework { get; set; } = null!;
     [PluginService] private static IClientState ClientState { get; set; } = null!;
-    [PluginService] private static ICondition Condition { get; set; } = null!;
     [PluginService] private static ITextureProvider Textures { get; set; } = null!;
     [PluginService] private static IPluginLog Log { get; set; } = null!;
 
@@ -38,6 +36,7 @@ public sealed class Plugin : IDalamudPlugin
     public Plugin()
     {
         config = PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
+        config.Clamp();
         mediaFolder = PluginInterface.GetPluginConfigDirectory();
         Directory.CreateDirectory(mediaFolder);
         LoadMedia();
@@ -80,7 +79,7 @@ public sealed class Plugin : IDalamudPlugin
 
     private void OnUpdate(IFramework framework)
     {
-        if (!config.Enabled || !ClientState.IsLoggedIn || scare.IsRunning)
+        if (!ClientState.IsLoggedIn || scare.IsRunning)
         {
             elapsed = 0;
             return;
@@ -93,10 +92,7 @@ public sealed class Plugin : IDalamudPlugin
         // Keep the remainder, but don't queue up rolls after a long freeze.
         elapsed %= 1;
 
-        if (config.SkipInCombat && Condition[ConditionFlag.InCombat])
-            return;
-
-        if (Random.Shared.Next(Math.Max(1, config.OneIn)) != 0)
+        if (Random.Shared.Next(config.OneIn) != 0)
             return;
 
         config.TimesScared++;
@@ -231,26 +227,23 @@ public sealed class Plugin : IDalamudPlugin
         {
             var changed = false;
 
-            var enabled = config.Enabled;
-            if (ImGui.Checkbox("Enabled", ref enabled)) { config.Enabled = enabled; changed = true; }
-
-            var skip = config.SkipInCombat;
-            if (ImGui.Checkbox("Leave me alone in combat", ref skip)) { config.SkipInCombat = skip; changed = true; }
-
             var black = config.BlackBackground;
             if (ImGui.Checkbox("Black background", ref black)) { config.BlackBackground = black; changed = true; }
 
             var oneIn = config.OneIn;
-            if (ImGui.InputInt("1 in X chance per second", ref oneIn)) { config.OneIn = Math.Max(1, oneIn); changed = true; }
+            if (ImGui.InputInt("1 in X chance per second", ref oneIn)) { config.OneIn = oneIn; changed = true; }
 
             var volume = config.Volume * 100;
-            if (ImGui.SliderFloat("Volume", ref volume, 0, 100, "%.0f%%")) { config.Volume = Math.Clamp(volume / 100, 0, 1); changed = true; }
+            if (ImGui.SliderFloat("Volume", ref volume, Configuration.MinVolume * 100, 100, "%.0f%%")) { config.Volume = volume / 100; changed = true; }
 
             var duration = config.DurationSeconds;
-            if (ImGui.SliderFloat("Length (seconds)", ref duration, 0.3f, 5f, "%.1f")) { config.DurationSeconds = Math.Clamp(duration, 0.3f, 5f); changed = true; }
+            if (ImGui.SliderFloat("Length (seconds)", ref duration, Configuration.MinDuration, Configuration.MaxDuration, "%.1f")) { config.DurationSeconds = duration; changed = true; }
 
             if (changed)
+            {
+                config.Clamp();
                 PluginInterface.SavePluginConfig(config);
+            }
 
             ImGui.Separator();
             ImGui.TextUnformatted($"Images: {frames.Count}   Sound: {(soundFile == null ? "built-in" : Path.GetFileName(soundFile))}");

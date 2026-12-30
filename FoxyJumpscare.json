@@ -3,5 +3,7 @@
   "Author": "HaloBunny64",
   "Punchline": "Does exactly what you think it does.",
   "Description": "Five Nights at Eorzea.\nDefault is 1/1000 chance every second",
+  "RepoUrl": "https://github.com/HaloBunny64/Foxy-Jumpscare",
+  "IconUrl": "https://raw.githubusercontent.com/HaloBunny64/Foxy-Jumpscare/main/images/icon.png",
   "ApplicableVersion": "any"
 }

@@ -15,7 +15,6 @@ public sealed class Configuration : IPluginConfiguration
     public int OneIn { get; set; } = 1000;
     public float Volume { get; set; } = 0.5f;
     public float DurationSeconds { get; set; } = 1.8f;
-    public bool BlackBackground { get; set; }
     public int TimesScared { get; set; }
 
     public void Clamp()

@@ -17,7 +17,7 @@ A Dalamud plugin for Final Fantasy XIV. By default there is a 1/1000 chance ever
 
 ## Commands
 
-- `/foxy` opens the settings (odds, volume, length, background)
+- `/foxy` opens the settings (odds, volume, length)
 - `/foxy test` sets it off right now
 
 ## Turning it off

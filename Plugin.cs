@@ -184,8 +184,6 @@ public sealed class Plugin : IDalamudPlugin
         var viewport = ImGuiHelpers.MainViewport;
         var draw = ImGui.GetForegroundDrawList(viewport);
         var size = viewport.Size;
-        if (config.BlackBackground)
-            draw.AddRectFilled(viewport.Pos, viewport.Pos + size, 0xFF000000);
 
         // Lunge at the screen.
         var lunge = Math.Min(1f, time / 0.2f);
@@ -226,9 +224,6 @@ public sealed class Plugin : IDalamudPlugin
         if (ImGui.Begin("Foxy Jumpscare", ref settingsOpen))
         {
             var changed = false;
-
-            var black = config.BlackBackground;
-            if (ImGui.Checkbox("Black background", ref black)) { config.BlackBackground = black; changed = true; }
 
             var oneIn = config.OneIn;
             if (ImGui.InputInt("1 in X chance per second", ref oneIn)) { config.OneIn = oneIn; changed = true; }

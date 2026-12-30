@@ -22,7 +22,7 @@ A Dalamud plugin for Final Fantasy XIV. By default there is a 1/1000 chance ever
 
 ## Your own images and sound
 
-Foxy is included, along with a built-in noise. To use your own instead, open `/foxy`, click **Open media folder**, add numbered PNG or JPG frames (`001.png`, `002.png`, ...) and one WAV or MP3, then click **Reload media**.
+Foxy and his scream are included. To use your own instead, open `/foxy`, click **Open media folder**, add numbered PNG or JPG frames (`001.png`, `002.png`, ...) and one WAV or MP3, then click **Reload media**.
 
 ## Building
 
